@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GOOD NIGHT, MY CUTIE PIE! 🌙💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #1a183b;
+      --bg-mid: #2f265f;
+      --bg-bot: #4b316e;
+      --pink: #ff8fb8;
+      --pink-soft: #ffc2d9;
+      --purple-soft: #c7b8ff;
+      --cream: #fff8f3;
+      --gold: #ffe699;
+      --card-bg: rgba(255, 255, 255, 0.11);
+      --card-border: rgba(255, 255, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--cream);
+      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+
+    /* Background Layer */
+    .sky {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      animation: twinkle var(--dur, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.25; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .moon-wrap {
+      position: fixed;
+      top: 24px;
+      right: 22px;
+      width: 86px;
+      height: 86px;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 0 22px rgba(255, 230, 153, 0.55));
+      animation: floatMoon 5s ease-in-out infinite;
+    }
+
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 240, 250, 0.16);
+      border-radius: 50px;
+      filter: blur(0.5px);
+      animation: drift linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud::before { width: 55%; height: 140%; top: -60%; left: 15%; }
+    .cloud::after { width: 42%; height: 115%; top: -40%; right: 16%; }
+
+    .c1 { width: 130px; height: 38px; top: 14%; left: -160px; animation-duration: 38s; }
+    .c2 { width: 170px; height: 46px; top: 38%; left: -200px; animation-duration: 50s; animation-delay: 8s; opacity: 0.7; }
+    .c3 { width: 110px; height: 32px; bottom: 18%; left: -140px; animation-duration: 34s; animation-delay: 14s; }
+    .c4 { width: 150px; height: 40px; bottom: 6%; left: -180px; animation-duration: 46s; animation-delay: 3s; opacity: 0.6; }
+
+    @keyframes drift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 360px)); }
+    }
+
+    /* Falling hearts container */
+    .falling-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -30px;
+      font-size: 16px;
+      opacity: 0.7;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0.85; }
+      100% { transform: translateY(108vh) translateX(var(--sway, 30px)) rotate(360deg); opacity: 0; }
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 50;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(34, 24, 68, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--cream);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .music-btn:hover { transform: scale(1.05); background: rgba(255, 143, 184, 0.35); }
+    .music-btn:active { transform: scale(0.95); }
+    .music-btn.playing .note-icon { animation: wiggle 0.9s ease-in-out infinite; }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    /* Main Card Container */
+    .app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      margin-top: 46px;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 30px;
+      padding: 30px 22px 28px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(10, 6, 30, 0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+      animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(26px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 143, 184, 0.22);
+      border: 1px solid rgba(255, 194, 217, 0.45);
+      color: var(--pink-soft);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+      text-shadow: 0 3px 16px rgba(255, 143, 184, 0.45);
+    }
+
+    h1 { font-size: 1.75rem; margin-bottom: 10px; }
+    h2 { font-size: 1.48rem; margin-bottom: 12px; }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--pink-soft);
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .message-box {
+      background: rgba(20, 14, 48, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 16px 15px;
+      margin: 14px 0;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #fdf5fa;
+      text-align: center;
+    }
+
+    .message-box.funny {
+      background: rgba(255, 143, 184, 0.14);
+      border-color: rgba(255, 194, 217, 0.3);
+      color: #ffeaf3;
+      font-weight: 600;
+    }
+
+    /* SVG Illustration Holder */
+    .mascot {
+      width: 175px;
+      height: 155px;
+      margin: 4px auto 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .mascot svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+    }
+
+    .bob {
+      animation: bobbing 3s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .zzz {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      fill: var(--gold);
+      animation: floatZ 2.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .zzz.z2 { animation-delay: 0.8s; font-size: 13px; }
+    .zzz.z3 { animation-delay: 1.6s; font-size: 10px; }
+
+    @keyframes floatZ {
+      0% { opacity: 0; transform: translate(0, 6px) scale(0.7); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); }
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7eb3 0%, #b388ff 100%);
+      box-shadow: 0 10px 25px rgba(255, 126, 179, 0.4);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+      margin-top: 8px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 28px rgba(255, 126, 179, 0.55); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 10px;
+    }
+
+    .btn-hug {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      color: #4f1d45;
+      box-shadow: 0 8px 20px rgba(255, 154, 158, 0.35);
+    }
+
+    .btn-kiss {
+      background: linear-gradient(135deg, #ff6fa5 0%, #ff99ac 100%);
+      box-shadow: 0 8px 20px rgba(255, 111, 165, 0.35);
+    }
+
+    .btn-love {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      color: #3a1c52;
+      box-shadow: 0 8px 20px rgba(161, 140, 209, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: none;
+      margin-top: 12px;
+      font-size: 0.96rem;
+    }
+
+    /* Dots progress */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.3s;
+    }
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--pink);
+    }
+
+    /* Modal / Popup for interactions */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 10, 38, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    .popup-overlay.show { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(160deg, #35235c 0%, #5b2e6f 100%);
+      border: 2px solid rgba(255, 194, 217, 0.55);
+      border-radius: 28px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+      animation: bounceIn 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-emoji {
+      font-size: 4rem;
+      display: inline-block;
+      margin-bottom: 10px;
+      animation: pulseEmoji 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseEmoji {
+      from { transform: scale(1) rotate(-4deg); }
+      to { transform: scale(1.18) rotate(4deg); }
+    }
+
+    .popup-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.38rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .popup-text {
+      font-size: 0.96rem;
+      color: var(--pink-soft);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* Click burst particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 22px;
+      animation: burst 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.3) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .sweet-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 12px rgba(255, 230, 153, 0.55);
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Langit, Bintang, Awan, Bulan -->
+  <div class="sky" id="sky">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Bulan Tersenyum -->
+  <div class="moon-wrap" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fff9db"/>
+          <stop offset="100%" stop-color="#ffd97d"/>
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" fill="url(#moonGrad)"/>
+      <circle cx="30" cy="36" r="5" fill="#f7c95c" opacity="0.5"/>
+      <circle cx="70" cy="64" r="6.5" fill="#f7c95c" opacity="0.4"/>
+      <circle cx="36" cy="48" r="3.5" fill="#4a316e"/>
+      <circle cx="62" cy="48" r="3.5" fill="#4a316e"/>
+      <circle cx="37.2" cy="46.8" r="1.1" fill="#fff"/>
+      <circle cx="63.2" cy="46.8" r="1.1" fill="#fff"/>
+      <ellipse cx="29" cy="56" rx="5.5" ry="3.2" fill="#ff9ebb" opacity="0.75"/>
+      <ellipse cx="69" cy="56" rx="5.5" ry="3.2" fill="#ff9ebb" opacity="0.75"/>
+      <path d="M43 56 Q49 63 55 56" fill="none" stroke="#4a316e" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Hati Berjatuhan -->
+  <div class="falling-layer" id="fallingLayer"></div>
+
+  <!-- Tombol Musik Pengantar Tidur (Manual) -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <span class="note-icon" id="musicIcon">🎵</span>
+    <span id="musicLabel">Putar Lagu Tidur</span>
+  </button>
+
+  <main class="app">
+    <!-- HALAMAN 1: PEMBUKA -->
+    <section class="screen active" id="screen1">
+      <div class="badge">✨ Spesial Buat Kamu ✨</div>
+
+      <div class="mascot bob">
+        <!-- Beruang Lucu Pakai Piyama -->
+        <svg viewBox="0 0 180 160">
+          <!-- Telinga -->
+          <circle cx="52" cy="44" r="18" fill="#c48f65"/>
+          <circle cx="52" cy="44" r="10" fill="#f2c4a2"/>
+          <circle cx="128" cy="44" r="18" fill="#c48f65"/>
+          <circle cx="128" cy="44" r="10" fill="#f2c4a2"/>
+          <!-- Badan Piyama -->
+          <path d="M46 112 C46 92 134 92 134 112 L138 148 C138 156 42 156 42 148 Z" fill="#9fb6ff"/>
+          <!-- Bintang kecil di piyama -->
+          <circle cx="68" cy="122" r="2.5" fill="#fff"/>
+          <circle cx="110" cy="130" r="2.5" fill="#ffe699"/>
+          <circle cx="90" cy="140" r="2" fill="#ffc2d9"/>
+          <!-- Lengan -->
+          <ellipse cx="42" cy="118" rx="14" ry="20" transform="rotate(20 42 118)" fill="#9fb6ff"/>
+          <circle cx="36" cy="133" r="8" fill="#c48f65"/>
+          <ellipse cx="138" cy="118" rx="14" ry="20" transform="rotate(-20 138 118)" fill="#9fb6ff"/>
+          <circle cx="144" cy="133" r="8" fill="#c48f65"/>
+          <!-- Kepala -->
+          <ellipse cx="90" cy="70" rx="46" ry="39" fill="#c48f65"/>
+          <!-- Topi Tidur -->
+          <path d="M50 48 Q80 4 135 28 L122 44 Q90 36 50 48 Z" fill="#ff8fb8"/>
+          <circle cx="137" cy="30" r="8" fill="#fff"/>
+          <!-- Moncong -->
+          <ellipse cx="90" cy="80" rx="18" ry="13" fill="#f5d5bd"/>
+          <ellipse cx="90" cy="75" rx="6" ry="4.5" fill="#4f3329"/>
+          <path d="M84 82 Q90 88 96 82" fill="none" stroke="#4f3329" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Mata -->
+          <circle cx="71" cy="66" r="4.5" fill="#3a231c"/>
+          <circle cx="72.5" cy="64.5" r="1.5" fill="#fff"/>
+          <circle cx="109" cy="66" r="4.5" fill="#3a231c"/>
+          <circle cx="110.5" cy="64.5" r="1.5" fill="#fff"/>
+          <!-- Pipi Blush -->
+          <ellipse cx="59" cy="76" rx="7" ry="4" fill="#ff8fb8" opacity="0.65"/>
+          <ellipse cx="121" cy="76" rx="7" ry="4" fill="#ff8fb8" opacity="0.65"/>
+          <!-- Hati kecil -->
+          <path d="M90 112 C90 105 80 105 80 112 C80 118 90 124 90 124 C90 124 100 118 100 112 C100 105 90 105 90 112 Z" fill="#ff8fb8"/>
+        </svg>
+      </div>
+
+      <h1>HALOOOO SAYANGGG! 🌙💕</h1>
+      <p class="subtitle">Sebelum tidur, ada pesan spesial buat kamuuu!</p>
+
+      <button class="btn" onclick="goToScreen(2, event)">
+        BUKAAA DULUUU! 🥺
+      </button>
+
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: UCAPAN & FITUR INTERAKTIF -->
+    <section class="screen" id="screen2">
+      <div class="badge">💌 Pesan Tengah Malam</div>
+      <h2>GOOD NIGHTTT, MY FAVORITE PERSON! 💗</h2>
+
+      <div class="mascot">
+        <!-- Beruang Tidur Memeluk Boneka -->
+        <svg viewBox="0 0 180 150">
+          <!-- Bantal -->
+          <rect x="18" y="88" width="144" height="44" rx="22" fill="#e6dcff"/>
+          <!-- Badan Beruang Tidur -->
+          <ellipse cx="90" cy="96" rx="52" ry="30" fill="#c48f65"/>
+          <!-- Telinga -->
+          <circle cx="52" cy="54" r="14" fill="#c48f65"/>
+          <circle cx="52" cy="54" r="7.5" fill="#f2c4a2"/>
+          <circle cx="114" cy="54" r="14" fill="#c48f65"/>
+          <circle cx="114" cy="54" r="7.5" fill="#f2c4a2"/>
+          <!-- Kepala -->
+          <ellipse cx="83" cy="76" rx="38" ry="31" fill="#c48f65"/>
+          <!-- Moncong -->
+          <ellipse cx="83" cy="86" rx="14" ry="10" fill="#f5d5bd"/>
+          <ellipse cx="83" cy="82" rx="4.5" ry="3.5" fill="#4f3329"/>
+          <!-- Mata Tidur -->
+          <path d="M62 73 Q68 79 74 73" fill="none" stroke="#3a231c" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M92 73 Q98 79 104 73" fill="none" stroke="#3a231c" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Pipi Blush -->
+          <ellipse cx="56" cy="82" rx="6" ry="3.5" fill="#ff8fb8" opacity="0.65"/>
+          <ellipse cx="110" cy="82" rx="6" ry="3.5" fill="#ff8fb8" opacity="0.65"/>
+          <!-- Boneka Kecil Dipeluk -->
+          <circle cx="122" cy="96" r="15" fill="#ffb3cf"/>
+          <circle cx="112" cy="84" r="5" fill="#ffb3cf"/>
+          <circle cx="132" cy="84" r="5" fill="#ffb3cf"/>
+          <circle cx="118" cy="95" r="2" fill="#4a316e"/>
+          <circle cx="126" cy="95" r="2" fill="#4a316e"/>
+          <!-- Selimut Pastel -->
+          <path d="M24 114 Q90 92 156 114 L152 134 Q90 142 28 134 Z" fill="#9fb6ff"/>
+          <!-- Tangan memeluk -->
+          <ellipse cx="108" cy="103" rx="12" ry="8" transform="rotate(-15 108 103)" fill="#c48f65"/>
+          <!-- Zzz animasi -->
+          <text x="128" y="48" class="zzz" font-size="16">Z</text>
+          <text x="142" y="34" class="zzz z2">z</text>
+          <text x="152" y="22" class="zzz z3">z</text>
+        </svg>
+      </div>
+
+      <div class="message-box">
+        Selamat malam sayanggg, jangan lupa istirahat yaaa. Hari ini kamu sudah hebat banget. Jangan terlalu banyak pikiran, jangan lupa berdoa, dan jangan lupa kalau ada aku yang selalu sayang sama kamuuu.
+      </div>
+
+      <div class="message-box funny">
+        Sekarang waktunya bobooo, jangan begadang terus yaaa! Kalau masih melek, nanti aku kirim pasukan beruang buat nyulik kamu ke alam mimpi! 🧸
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-hug" onclick="showPopup('hug', event)">
+          KASIH PELUKAN DULU 🤗
+        </button>
+        <button class="btn btn-kiss" onclick="showPopup('kiss', event)">
+          CIUM DULU BOLEHH? 😚
+        </button>
+        <button class="btn btn-love" onclick="showPopup('love', event)">
+          AKU JUGA SAYANG KAMU ❤️
+        </button>
+      </div>
+
+      <button class="btn btn-outline" onclick="goToScreen(3, event)">
+        Lanjut ke pesan terakhir 🌙 ➜
+      </button>
+
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: PENUTUP -->
+    <section class="screen" id="screen3">
+      <div class="badge">🌟 Sweet Dreams</div>
+      <h2>SELAMAT BOBO, SAYANGGG! 💤</h2>
+
+      <div class="mascot">
+        <!-- Beruang Tertidur Nyenyak -->
+        <svg viewBox="0 0 180 145">
+          <ellipse cx="90" cy="116" rx="68" ry="18" fill="rgba(255,255,255,0.14)"/>
+          <!-- Awan Tidur -->
+          <path d="M35 112 C20 112 20 88 38 86 C42 70 68 68 76 80 C88 64 118 68 122 86 C140 82 154 96 146 112 Z" fill="#fff4fa"/>
+          <!-- Badan Beruang -->
+          <ellipse cx="90" cy="84" rx="34" ry="22" fill="#c48f65"/>
+          <circle cx="68" cy="54" r="11" fill="#c48f65"/>
+          <circle cx="106" cy="54" r="11" fill="#c48f65"/>
+          <ellipse cx="87" cy="70" rx="28" ry="23" fill="#c48f65"/>
+          <ellipse cx="87" cy="78" rx="11" ry="8" fill="#f5d5bd"/>
+          <ellipse cx="87" cy="74.5" rx="3.8" ry="2.8" fill="#4f3329"/>
+          <!-- Mata Merem -->
+          <path d="M71 67 Q76 72 81 67" fill="none" stroke="#3a231c" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M93 67 Q98 72 103 67" fill="none" stroke="#3a231c" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="67" cy="74" rx="5" ry="3" fill="#ff8fb8" opacity="0.65"/>
+          <ellipse cx="107" cy="74" rx="5" ry="3" fill="#ff8fb8" opacity="0.65"/>
+          <!-- Zzz -->
+          <text x="122" y="45" class="zzz" font-size="16">Z</text>
+          <text x="136" y="31" class="zzz z2">z</text>
+          <text x="148" y="19" class="zzz z3">z</text>
+        </svg>
+      </div>
+
+      <div class="message-box">
+        Selamat bobo sayanggg, semoga mimpi indah yaaa. Jangan lupa istirahat yang cukup. Kalau nanti kamu mimpiin aku, jangan lupa ajak aku masuk ke mimpi kamu juga HAHAHA.
+        <br><br>
+        <strong>I LOVE YOU SO MUCHHH! 🥺❤️</strong>
+      </div>
+
+      <p class="sweet-tag">SWEET DREAMS, MY LITTLE STAR! 🌟</p>
+
+      <button class="btn" onclick="goToScreen(1, event)">
+        Ulang dari awal 🔄💗
+      </button>
+
+      <p class="footer-note">Made with lots of love & starlight ✨</p>
+
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Popup Kejutan Interaktif -->
+  <div class="popup-overlay" id="popupOverlay" onclick="closePopup(event)">
+    <div class="popup-card" onclick="event.stopPropagation()">
+      <div class="popup-emoji" id="popupEmoji">🤗</div>
+      <div class="popup-title" id="popupTitle">HUGGGG FROM AFARRR AWAYYY! 💗</div>
+      <p class="popup-text" id="popupText">Peluk paling hangat buat kamu malam ini biar tidurnya makin nyenyak dan tenang!</p>
+      <button class="btn" onclick="closePopup()">Peluk Balikkk! 💕</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Generate bintang berkedip
+    const sky = document.getElementById('sky');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.8 + 1.2;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.setProperty('--dur', `${Math.random() * 3 + 1.8}s`);
+      star.style.setProperty('--delay', `${Math.random() * 4}s`);
+      sky.appendChild(star);
+    }
+
+    // 2. Hati kecil berjatuhan
+    const fallingLayer = document.getElementById('fallingLayer');
+    const heartSymbols = ['💗', '💕', '💖', '✨', '🌙', '💜'];
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'falling-heart';
+      h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      h.style.left = `${Math.random() * 100}%`;
+      h.style.fontSize = `${Math.random() * 12 + 12}px`;
+      h.style.setProperty('--sway', `${(Math.random() - 0.5) * 80}px`);
+      const dur = Math.random() * 5 + 6;
+      h.style.animationDuration = `${dur}s`;
+      fallingLayer.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+    }, 650);
+
+    // 3. Efek ledakan partikel saat klik tombol
+    function spawnBurst(x, y, emojis, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 60 + Math.random() * 110;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+      }
+    }
+
+    // 4. Navigasi antar halaman
+    function goToScreen(num, e) {
+      if (e) spawnBurst(e.clientX || window.innerWidth/2, e.clientY || window.innerHeight/2, ['💗', '✨', '🌙', '💕'], 14);
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen${num}`);
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. Popup interaktif lucu
+    const popupData = {
+      hug: {
+        emoji: '🤗💗',
+        title: 'HUGGGG FROM AFARRR AWAYYY! 💗',
+        text: 'Peluk paling erat dan paling hangat buat kamu malam ini! Semoga semua capekmu hilang yaaa.',
+        burst: ['🤗', '💗', '💕', '🧸', '💖']
+      },
+      kiss: {
+        emoji: '😘💋',
+        title: 'MWAHHHH! 😘',
+        text: 'Cium manis buat kening dan pipinya biar nanti tidurnya senyum-senyum sendiri. Jangan salting yaaa!',
+        burst: ['😘', '💋', '💗', '💖', '✨']
+      },
+      love: {
+        emoji: '🥺❤️',
+        title: 'YEAYYY! AKU SAYANG KAMU LEBIH BANYAK! ❤️',
+        text: 'Makasih sudah hadir dan jadi alasan aku senyum setiap hari. Kamu itu rumah dan bintang paling terang buat aku. Janji ya, kita selalu bareng-bareng terus! 🌙✨',
+        burst: ['❤️', '💖', '💕', '🌟', '💍', '💗']
+      }
+    };
+
+    function showPopup(type, e) {
+      const data = popupData[type];
+      document.getElementById('popupEmoji').textContent = data.emoji;
+      document.getElementById('popupTitle').textContent = data.title;
+      document.getElementById('popupText').textContent = data.text;
+      document.getElementById('popupOverlay').classList.add('show');
+      const cx = e ? e.clientX : window.innerWidth / 2;
+      const cy = e ? e.clientY : window.innerHeight / 2;
+      spawnBurst(cx, cy, data.burst, 24);
+    }
+
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('show');
+    }
+
+    // 6. Musik Pengantar Tidur (Web Audio API Music Box - Manual Play/Stop)
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    // Melodi "Twinkle Twinkle Little Star" versi lembut kotak musik
+    const notes = [
+      261.63, 261.63, 392.00, 392.00, 440.00, 440.00, 392.00, 0,
+      349.23, 349.23, 329.63, 329.63, 293.66, 293.66, 261.63, 0,
+      392.00, 392.00, 349.23, 349.23, 329.63, 329.63, 293.66, 0,
+      392.00, 392.00, 349.23, 349.23, 329.63, 329.63, 293.66, 0
+    ];
+    let noteIndex = 0;
+
+    function playNote(freq) {
+      if (!audioCtx || freq === 0) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.2);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      const label = document.getElementById('musicLabel');
+      const icon = document.getElementById('musicIcon');
+
+      if (!isPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        btn.classList.add('playing');
+        label.textContent = 'Matikan Lagu';
+        icon.textContent = '🎶';
+        playNote(notes[noteIndex]);
+        noteIndex = (noteIndex + 1) % notes.length;
+        melodyTimer = setInterval(() => {
+          playNote(notes[noteIndex]);
+          noteIndex = (noteIndex + 1) % notes.length;
+        }, 620);
+      } else {
+        isPlaying = false;
+        clearInterval(melodyTimer);
+        btn.classList.remove('playing');
+        label.textContent = 'Putar Lagu Tidur';
+        icon.textContent = '🎵';
+      }
+    }
+  </script>
+</body>
+</html>
